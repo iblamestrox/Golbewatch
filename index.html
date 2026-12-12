@@ -7,6 +7,7 @@
     <style>
         :root {
             --bg-image: url('bg.jpg');
+            --overlay-alpha: 0.7;
         }
 
         /* =========================================
@@ -32,8 +33,9 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background-color: rgba(11, 17, 32, 0.7);
+            background-color: rgba(11, 17, 32, var(--overlay-alpha));
             z-index: 0;
+            transition: background-color 0.2s ease;
         }
 
         /* Top-left bar: Live Clock + BG Customizer trigger */
@@ -145,7 +147,7 @@
             padding: 2rem;
             border-radius: 12px;
             border: 1px solid rgba(59, 130, 246, 0.3);
-            width: 350px;
+            width: 360px;
             max-width: 90%;
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             text-align: left;
@@ -165,20 +167,22 @@
             margin-bottom: 0.4rem;
         }
 
-        .modal-box input[type="text"] {
+        .modal-box input[type="text"],
+        .modal-box select {
             width: 100%;
             background-color: #0b1120;
             border: 1px solid #3b82f6;
             color: #e2e8f0;
-            padding: 0.75rem;
+            padding: 0.7rem;
             border-radius: 6px;
             font-size: 0.95rem;
             box-sizing: border-box;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.1rem;
             outline: none;
         }
 
-        .modal-box input[type="text"]:focus {
+        .modal-box input[type="text"]:focus,
+        .modal-box select:focus {
             border-color: #60a5fa;
             box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
         }
@@ -187,7 +191,14 @@
             width: 100%;
             color: #cbd5e1;
             font-size: 0.85rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .modal-box input[type="range"] {
+            width: 100%;
+            accent-color: #3b82f6;
+            margin-bottom: 1.2rem;
+            cursor: pointer;
         }
 
         .bg-divider {
@@ -196,7 +207,7 @@
             color: #64748b;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin: 0.5rem 0 0.9rem 0;
+            margin: 0.4rem 0 0.8rem 0;
         }
 
         .modal-buttons {
@@ -237,15 +248,15 @@
         .history-panel {
             position: fixed;
             top: 0;
-            right: -350px;
-            width: 300px;
+            right: -360px;
+            width: 320px;
             height: 100vh;
             background-color: rgba(15, 23, 42, 0.95);
             border-left: 1px solid rgba(59, 130, 246, 0.2);
             backdrop-filter: blur(10px);
             transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 10;
-            padding: 2rem 1.5rem;
+            padding: 1.75rem 1.35rem;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
@@ -259,9 +270,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
             border-bottom: 1px solid rgba(59, 130, 246, 0.2);
-            padding-bottom: 0.85rem;
+            padding-bottom: 0.75rem;
         }
 
         .history-header h2 {
@@ -273,29 +284,33 @@
 
         .header-actions {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.35rem;
         }
 
         .icon-btn {
             background: none;
             border: none;
-            padding: 0.5rem;
+            padding: 0.4rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0.8;
+            opacity: 0.85;
             transition: all 0.2s ease;
+            color: #93c5fd;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: 4px;
         }
 
         .icon-btn:hover {
             opacity: 1;
-            transform: scale(1.1);
+            background-color: rgba(59, 130, 246, 0.18);
         }
 
         .icon-btn svg {
-            width: 20px;
-            height: 20px;
+            width: 19px;
+            height: 19px;
             fill: #93c5fd;
         }
 
@@ -303,8 +318,8 @@
         .panel-controls {
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
-            margin-bottom: 1rem;
+            gap: 0.6rem;
+            margin-bottom: 0.9rem;
         }
 
         .filter-row {
@@ -344,7 +359,7 @@
         }
 
         .target-input {
-            width: 82px;
+            width: 86px;
             background-color: rgba(11, 17, 32, 0.85);
             border: 1px solid rgba(59, 130, 246, 0.35);
             color: #e2e8f0;
@@ -389,51 +404,85 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 1rem;
+            gap: 0.85rem;
+            margin-bottom: 0.9rem;
         }
 
         .log-entry {
             background-color: rgba(30, 58, 138, 0.4);
-            padding: 1rem;
+            padding: 0.85rem 0.9rem;
             border-radius: 6px;
             border-left: 3px solid #3b82f6;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.5rem;
         }
 
         .log-content {
             display: flex;
             flex-direction: column;
+            min-width: 0;
+        }
+
+        .log-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.25rem;
+            flex-wrap: wrap;
         }
 
         .log-name {
             font-weight: 600;
-            margin-bottom: 0.25rem;
             color: #e2e8f0;
+            word-break: break-word;
+        }
+
+        .log-tag {
+            font-size: 0.68rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 999px;
+            background-color: rgba(59, 130, 246, 0.25);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            color: #bfdbfe;
         }
 
         .log-time {
             color: #94a3b8;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-variant-numeric: tabular-nums;
         }
 
+        .log-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+            flex-shrink: 0;
+        }
+
+        .edit-btn,
         .delete-btn {
             background: none;
             border: none;
-            padding: 0.5rem;
+            padding: 0.4rem;
             cursor: pointer;
-            opacity: 0.5;
+            opacity: 0.6;
             display: flex;
             justify-content: center;
             align-items: center;
+            transition: opacity 0.2s ease;
         }
 
+        .edit-btn:hover,
+        .delete-btn:hover {
+            opacity: 1;
+        }
+
+        .edit-btn svg,
         .delete-btn svg {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             fill: #ffffff;
         }
 
@@ -596,7 +645,6 @@
                 display: none;
             }
 
-            /* Relocated "Total Time" to align horizontally with "Logs" */
             .daily-total-box {
                 position: static;
                 background: rgba(11, 17, 32, 0.65);
@@ -644,13 +692,13 @@
         <div class="stopwatch-display" id="display">00:00:00</div>
 
         <div class="btn-group" id="initial-controls">
-            <button class="control-btn" onclick="startTimer()" title="Play">
+            <button class="control-btn" onclick="startTimer()" title="Play (Space)">
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
         </div>
 
         <div class="btn-group hidden" id="active-controls">
-            <button class="control-btn" onclick="pauseTimer()" id="pause-btn" title="Pause/Resume">
+            <button class="control-btn" onclick="pauseTimer()" id="pause-btn" title="Pause/Resume (Space)">
                 <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
             <button class="control-btn" onclick="stopTimer()" title="Stop">
@@ -667,9 +715,40 @@
         <div class="modal-box">
             <h3>Name the log</h3>
             <input type="text" id="log-name-input" placeholder="e.g. Physics Chapter 3" autocomplete="off">
+            <label for="log-tag-select">Tag</label>
+            <select id="log-tag-select">
+                <option value="General">General</option>
+                <option value="Study">Study</option>
+                <option value="Coding">Coding</option>
+                <option value="Reading">Reading</option>
+                <option value="Revision">Revision</option>
+            </select>
             <div class="modal-buttons">
                 <button class="cancel-btn" onclick="closeModal()">Cancel</button>
                 <button class="save-btn" onclick="confirmSave()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Log Modal -->
+    <div class="modal-overlay hidden" id="edit-modal">
+        <div class="modal-box">
+            <h3>Edit Log</h3>
+            <label for="edit-log-name">Name</label>
+            <input type="text" id="edit-log-name" autocomplete="off">
+            <label for="edit-log-time">Duration (HH:MM:SS)</label>
+            <input type="text" id="edit-log-time" placeholder="00:30:00" autocomplete="off">
+            <label for="edit-log-tag">Tag</label>
+            <select id="edit-log-tag">
+                <option value="General">General</option>
+                <option value="Study">Study</option>
+                <option value="Coding">Coding</option>
+                <option value="Reading">Reading</option>
+                <option value="Revision">Revision</option>
+            </select>
+            <div class="modal-buttons">
+                <button class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+                <button class="save-btn" onclick="confirmEditLog()">Save</button>
             </div>
         </div>
     </div>
@@ -683,6 +762,8 @@
             <div class="bg-divider">or</div>
             <label for="bg-url-input">Image URL</label>
             <input type="text" id="bg-url-input" placeholder="https://example.com/wall.jpg" autocomplete="off">
+            <label for="overlay-opacity-slider">Dark Overlay Dimming: <span id="overlay-opacity-value">70%</span></label>
+            <input type="range" id="overlay-opacity-slider" min="0.4" max="0.85" step="0.05" value="0.7">
             <div class="modal-buttons">
                 <button class="reset-btn" onclick="resetBackground()">Default (bg.jpg)</button>
                 <button class="cancel-btn" onclick="closeBgModal()">Cancel</button>
@@ -691,6 +772,9 @@
         </div>
     </div>
 
+    <!-- Hidden JSON Import Input -->
+    <input type="file" id="json-import-input" accept="application/json,.json" class="hidden">
+
     <div class="history-panel" id="history-panel">
         <div class="history-header">
             <h2>Study Logs</h2>
@@ -698,6 +782,8 @@
                 <button class="icon-btn" onclick="exportCSV()" title="Download CSV">
                     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
                 </button>
+                <button class="icon-btn" onclick="exportJSON()" title="Backup JSON">JSON</button>
+                <button class="icon-btn" onclick="triggerImportJSON()" title="Restore JSON">IMP</button>
                 <button class="icon-btn close-btn" onclick="togglePanel()" title="Close">
                     <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
                 </button>
@@ -738,8 +824,11 @@
     <script>
         const STORAGE_KEY = "logwatch_study_logs_v1";
         const BG_STORAGE_KEY = "logwatch_custom_bg_v1";
+        const OVERLAY_STORAGE_KEY = "logwatch_overlay_alpha_v1";
         const TARGET_STORAGE_KEY = "logwatch_daily_target_sec_v1";
+        const TIMER_STATE_KEY = "logwatch_active_timer_v1";
         const DEFAULT_BG = "bg.jpg";
+        const DEFAULT_OVERLAY = 0.7;
 
         const liveClockDisplay = document.getElementById('live-clock');
 
@@ -751,11 +840,13 @@
         updateLiveClock();
 
         /* =========================================
-           BACKGROUND CUSTOMIZATION
+           BACKGROUND CUSTOMIZATION & DIMMING
            ========================================= */
         const bgModal = document.getElementById('bg-modal');
         const bgFileInput = document.getElementById('bg-file-input');
         const bgUrlInput = document.getElementById('bg-url-input');
+        const overlaySlider = document.getElementById('overlay-opacity-slider');
+        const overlayValueLabel = document.getElementById('overlay-opacity-value');
 
         function setCssBackground(bgSource) {
             const safeVal = bgSource === DEFAULT_BG
@@ -763,6 +854,34 @@
                 : `url("${bgSource.replace(/"/g, '%22')}")`;
             document.documentElement.style.setProperty('--bg-image', safeVal);
         }
+
+        function loadSavedOverlay() {
+            try {
+                const raw = localStorage.getItem(OVERLAY_STORAGE_KEY);
+                const parsed = raw ? parseFloat(raw) : DEFAULT_OVERLAY;
+                const clamped = Number.isFinite(parsed) ? Math.min(0.85, Math.max(0.4, parsed)) : DEFAULT_OVERLAY;
+                applyOverlayValue(clamped, false);
+            } catch (e) {
+                applyOverlayValue(DEFAULT_OVERLAY, false);
+            }
+        }
+
+        function applyOverlayValue(val, persist = true) {
+            document.documentElement.style.setProperty('--overlay-alpha', String(val));
+            overlaySlider.value = String(val);
+            overlayValueLabel.textContent = `${Math.round(val * 100)}%`;
+            if (persist) {
+                try {
+                    localStorage.setItem(OVERLAY_STORAGE_KEY, String(val));
+                } catch (e) {
+                    console.error("Failed to save overlay opacity:", e);
+                }
+            }
+        }
+
+        overlaySlider.addEventListener('input', function() {
+            applyOverlayValue(parseFloat(overlaySlider.value), false);
+        });
 
         function loadSavedBackground() {
             try {
@@ -782,11 +901,13 @@
             } catch (e) {
                 bgUrlInput.value = '';
             }
+            loadSavedOverlay();
             bgModal.classList.remove('hidden');
             bgUrlInput.focus();
         };
 
         window.closeBgModal = function() {
+            loadSavedOverlay();
             bgModal.classList.add('hidden');
         };
 
@@ -794,8 +915,9 @@
             try {
                 localStorage.setItem(BG_STORAGE_KEY, value);
                 setCssBackground(value);
+                applyOverlayValue(parseFloat(overlaySlider.value), true);
                 window.playSound('save');
-                closeBgModal();
+                bgModal.classList.add('hidden');
             } catch (e) {
                 console.error("Failed to save background:", e);
                 alert("Image is too large for browser storage. Try a smaller image or paste an image URL.");
@@ -805,6 +927,8 @@
         window.applyBackground = function() {
             const file = bgFileInput.files && bgFileInput.files[0];
             const url = bgUrlInput.value.trim();
+
+            applyOverlayValue(parseFloat(overlaySlider.value), true);
 
             if (file) {
                 const reader = new FileReader();
@@ -829,7 +953,8 @@
                 return;
             }
 
-            closeBgModal();
+            window.playSound('save');
+            bgModal.classList.add('hidden');
         };
 
         window.resetBackground = function() {
@@ -839,20 +964,23 @@
                 console.error(e);
             }
             setCssBackground(DEFAULT_BG);
+            applyOverlayValue(DEFAULT_OVERLAY, true);
             window.playSound('save');
-            closeBgModal();
+            bgModal.classList.add('hidden');
         };
 
         loadSavedBackground();
+        loadSavedOverlay();
 
         /* =========================================
-           STOPWATCH, LOGS, FILTER & DAILY TIERS
+           STOPWATCH, PERSISTENCE & LOGS
            ========================================= */
         let startTime = 0;
         let elapsedTime = 0;
         let timerInterval;
         let isRunning = false;
         let wasRunningBeforeModal = false;
+        let editingLogId = null;
         let currentFilter = 'today'; // 'today' | 'all'
         let dailyTargetSeconds = loadSavedTargetSeconds();
 
@@ -864,6 +992,11 @@
         const historyPanel = document.getElementById('history-panel');
         const saveModal = document.getElementById('save-modal');
         const logInput = document.getElementById('log-name-input');
+        const logTagSelect = document.getElementById('log-tag-select');
+        const editModal = document.getElementById('edit-modal');
+        const editLogNameInput = document.getElementById('edit-log-name');
+        const editLogTimeInput = document.getElementById('edit-log-time');
+        const editLogTagSelect = document.getElementById('edit-log-tag');
         const dailyTotalDisplay = document.getElementById('daily-total-time');
         const filterTodayBtn = document.getElementById('filter-today-btn');
         const filterAllBtn = document.getElementById('filter-all-btn');
@@ -873,9 +1006,12 @@
         const tierBestEl = document.getElementById('tier-best');
         const tierExcellentEl = document.getElementById('tier-excellent');
         const targetStatusEl = document.getElementById('target-status');
+        const jsonImportInput = document.getElementById('json-import-input');
 
         const playIconSVG = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
         const pauseIconSVG = `<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+        const editIconSVG = `<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>`;
+        const deleteIconSVG = `<svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>`;
 
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         let audioCtx;
@@ -937,11 +1073,31 @@
             return timeStr.trim();
         }
 
+        function formatMsToHMS(time) {
+            const safeMs = Math.max(0, Math.floor(time));
+            const hours = Math.floor(safeMs / 3600000).toString().padStart(2, '0');
+            const minutes = Math.floor((safeMs % 3600000) / 60000).toString().padStart(2, '0');
+            const seconds = Math.floor((safeMs % 60000) / 1000).toString().padStart(2, '0');
+            return `${hours}:${minutes}:${seconds}`;
+        }
+
+        function parseHMSToSeconds(hms) {
+            const match = String(hms || '').trim().match(/^(\d{1,3}):([0-5]\d):([0-5]\d)$/);
+            if (!match) return null;
+            return (parseInt(match[1], 10) * 3600) + (parseInt(match[2], 10) * 60) + parseInt(match[3], 10);
+        }
+
+        function normalizeHMS(hms) {
+            const match = String(hms || '').trim().match(/^(\d{1,3}):([0-5]\d):([0-5]\d)$/);
+            if (!match) return null;
+            const h = match[1].padStart(2, '0');
+            return `${h}:${match[2]}:${match[3]}`;
+        }
+
         function parseTargetInputToSeconds(rawText) {
             const cleaned = String(rawText || '').trim().toLowerCase();
             if (!cleaned) return 0;
 
-            // Matches patterns like "2h 30m", "2h", "90m", "2:30", or "2"
             const hmMatch = cleaned.match(/^(?:(\d+(?:\.\d+)?)\s*h)?\s*(?:(\d+)\s*m)?$/);
             if (hmMatch && (hmMatch[1] || hmMatch[2])) {
                 const hours = hmMatch[1] ? parseFloat(hmMatch[1]) : 0;
@@ -986,11 +1142,17 @@
             }
         }
 
-        if (dailyTargetSeconds > 0) {
-            const h = Math.floor(dailyTargetSeconds / 3600);
-            const m = Math.floor((dailyTargetSeconds % 3600) / 60);
-            dailyTargetInput.value = `${h}h ${String(m).padStart(2, '0')}m`;
+        function syncTargetInputDisplay() {
+            if (dailyTargetSeconds > 0) {
+                const h = Math.floor(dailyTargetSeconds / 3600);
+                const m = Math.floor((dailyTargetSeconds % 3600) / 60);
+                dailyTargetInput.value = m > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${h}h 00m`;
+            } else {
+                dailyTargetInput.value = '';
+            }
         }
+
+        syncTargetInputDisplay();
 
         dailyTargetInput.addEventListener('change', function() {
             const parsed = parseTargetInputToSeconds(dailyTargetInput.value);
@@ -1000,13 +1162,7 @@
                 saveTargetSeconds(0);
             } else {
                 dailyTargetSeconds = parsed;
-                if (parsed > 0) {
-                    const h = Math.floor(parsed / 3600);
-                    const m = Math.floor((parsed % 3600) / 60);
-                    dailyTargetInput.value = m > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${h}h 00m`;
-                } else {
-                    dailyTargetInput.value = '';
-                }
+                syncTargetInputDisplay();
                 saveTargetSeconds(dailyTargetSeconds);
             }
             renderLogs(window.cachedLogs);
@@ -1019,15 +1175,112 @@
             renderLogs(window.cachedLogs);
         };
 
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+        /* =========================================
+           ACTIVE TIMER PERSISTENCE ACROSS RELOADS
+           ========================================= */
+        function persistTimerSnapshot() {
+            try {
+                if (!isRunning && elapsedTime === 0) {
+                    localStorage.removeItem(TIMER_STATE_KEY);
+                    return;
+                }
+                const snapshot = {
+                    isRunning,
+                    elapsedTime,
+                    savedAt: Date.now()
+                };
+                localStorage.setItem(TIMER_STATE_KEY, JSON.stringify(snapshot));
+            } catch (e) {
+                console.error("Failed to save timer state:", e);
+            }
         }
 
+        function clearTimerSnapshot() {
+            try {
+                localStorage.removeItem(TIMER_STATE_KEY);
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function updateDisplay() {
+            display.textContent = formatMsToHMS(elapsedTime);
+        }
+
+        window.startTimer = function(silent = false) {
+            if (!isRunning) {
+                if (!silent) window.playSound('start');
+                startTime = Date.now() - elapsedTime;
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    elapsedTime = Date.now() - startTime;
+                    updateDisplay();
+                    persistTimerSnapshot();
+                }, 100);
+                isRunning = true;
+                persistTimerSnapshot();
+
+                initialControls.classList.add('hidden');
+                activeControls.classList.remove('hidden');
+                pauseBtn.innerHTML = pauseIconSVG;
+            }
+        };
+
+        window.pauseTimer = function() {
+            window.playSound('pause');
+            if (isRunning) {
+                clearInterval(timerInterval);
+                elapsedTime = Date.now() - startTime;
+                isRunning = false;
+                updateDisplay();
+                persistTimerSnapshot();
+                pauseBtn.innerHTML = playIconSVG;
+            } else {
+                window.startTimer();
+            }
+        };
+
+        window.stopTimer = function() {
+            window.playSound('pause');
+            clearInterval(timerInterval);
+            isRunning = false;
+            elapsedTime = 0;
+            updateDisplay();
+            clearTimerSnapshot();
+
+            initialControls.classList.remove('hidden');
+            activeControls.classList.add('hidden');
+            pauseBtn.innerHTML = pauseIconSVG;
+        };
+
+        function restoreTimerSnapshot() {
+            try {
+                const raw = localStorage.getItem(TIMER_STATE_KEY);
+                if (!raw) return;
+                const snap = JSON.parse(raw);
+                if (!snap || typeof snap.elapsedTime !== 'number' || snap.elapsedTime < 0) return;
+
+                if (snap.isRunning && typeof snap.savedAt === 'number') {
+                    const delta = Math.max(0, Date.now() - snap.savedAt);
+                    elapsedTime = snap.elapsedTime + delta;
+                    updateDisplay();
+                    window.startTimer(true);
+                } else if (snap.elapsedTime > 0) {
+                    elapsedTime = snap.elapsedTime;
+                    isRunning = false;
+                    updateDisplay();
+                    initialControls.classList.add('hidden');
+                    activeControls.classList.remove('hidden');
+                    pauseBtn.innerHTML = playIconSVG;
+                }
+            } catch (e) {
+                console.error("Failed to restore timer state:", e);
+            }
+        }
+
+        /* =========================================
+           SAVE, EDIT & DELETE LOGS
+           ========================================= */
         function loadLogsFromStorage() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -1051,60 +1304,21 @@
             }
         }
 
-        function updateDisplay() {
-            const time = elapsedTime;
-            const hours = Math.floor(time / 3600000).toString().padStart(2, '0');
-            const minutes = Math.floor((time % 3600000) / 60000).toString().padStart(2, '0');
-            const seconds = Math.floor((time % 60000) / 1000).toString().padStart(2, '0');
-            display.textContent = `${hours}:${minutes}:${seconds}`;
-        }
-
-        window.startTimer = function() {
-            if (!isRunning) {
-                window.playSound('start');
-                startTime = Date.now() - elapsedTime;
-                timerInterval = setInterval(() => {
-                    elapsedTime = Date.now() - startTime;
-                    updateDisplay();
-                }, 100);
-                isRunning = true;
-
-                initialControls.classList.add('hidden');
-                activeControls.classList.remove('hidden');
-                pauseBtn.innerHTML = pauseIconSVG;
-            }
-        };
-
-        window.pauseTimer = function() {
-            window.playSound('pause');
-            if (isRunning) {
-                clearInterval(timerInterval);
-                isRunning = false;
-                pauseBtn.innerHTML = playIconSVG;
-            } else {
-                window.startTimer();
-            }
-        };
-
-        window.stopTimer = function() {
-            window.playSound('pause');
-            clearInterval(timerInterval);
-            isRunning = false;
-            elapsedTime = 0;
-            updateDisplay();
-
-            initialControls.classList.remove('hidden');
-            activeControls.classList.add('hidden');
-            pauseBtn.innerHTML = pauseIconSVG;
-        };
-
         window.openModal = function() {
             window.playSound('pause');
             wasRunningBeforeModal = isRunning;
-            if (wasRunningBeforeModal) window.pauseTimer();
+            if (wasRunningBeforeModal) {
+                clearInterval(timerInterval);
+                elapsedTime = Date.now() - startTime;
+                isRunning = false;
+                updateDisplay();
+                persistTimerSnapshot();
+                pauseBtn.innerHTML = playIconSVG;
+            }
 
             saveModal.classList.remove('hidden');
             logInput.value = '';
+            logTagSelect.value = 'General';
             logInput.focus();
         };
 
@@ -1119,6 +1333,7 @@
                 const newLog = {
                     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
                     name: sessionName,
+                    tag: logTagSelect.value || 'General',
                     time: display.textContent,
                     date: getFormattedDate(),
                     timestamp: Date.now()
@@ -1129,6 +1344,17 @@
                     window.playSound('save');
                     window.cachedLogs = updatedLogs;
                     renderLogs(window.cachedLogs);
+
+                    // Reset active timer after saving
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    elapsedTime = 0;
+                    updateDisplay();
+                    clearTimerSnapshot();
+                    initialControls.classList.remove('hidden');
+                    activeControls.classList.add('hidden');
+                    pauseBtn.innerHTML = pauseIconSVG;
+                    wasRunningBeforeModal = false;
 
                     if (!historyPanel.classList.contains('open')) {
                         window.togglePanel();
@@ -1142,10 +1368,118 @@
             }
         };
 
+        window.openEditModal = function(id) {
+            const target = window.cachedLogs.find(item => item.id === id);
+            if (!target) return;
+            window.playSound('pause');
+            editingLogId = id;
+            editLogNameInput.value = target.name || '';
+            editLogTimeInput.value = target.time || '00:00:00';
+            editLogTagSelect.value = target.tag || 'General';
+            editModal.classList.remove('hidden');
+            editLogNameInput.focus();
+        };
+
+        window.closeEditModal = function() {
+            editingLogId = null;
+            editModal.classList.add('hidden');
+        };
+
+        window.confirmEditLog = function() {
+            if (!editingLogId) return;
+            const updatedName = editLogNameInput.value.trim();
+            const normalizedTime = normalizeHMS(editLogTimeInput.value);
+            const updatedTag = editLogTagSelect.value || 'General';
+
+            if (!updatedName) {
+                editLogNameInput.style.borderColor = '#ef4444';
+                setTimeout(() => editLogNameInput.style.borderColor = '#3b82f6', 1000);
+                return;
+            }
+
+            if (!normalizedTime) {
+                editLogTimeInput.style.borderColor = '#ef4444';
+                setTimeout(() => editLogTimeInput.style.borderColor = '#3b82f6', 1000);
+                return;
+            }
+
+            const updatedLogs = window.cachedLogs.map(item => {
+                if (item.id === editingLogId) {
+                    return {
+                        ...item,
+                        name: updatedName,
+                        time: normalizedTime,
+                        tag: updatedTag
+                    };
+                }
+                return item;
+            });
+
+            if (saveLogsToStorage(updatedLogs)) {
+                window.playSound('save');
+                window.cachedLogs = updatedLogs;
+                renderLogs(window.cachedLogs);
+                window.closeEditModal();
+            }
+        };
+
         logInput.addEventListener("keypress", function(event) {
             if (event.key === "Enter") {
                 event.preventDefault();
                 window.confirmSave();
+            }
+        });
+
+        editLogNameInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                window.confirmEditLog();
+            }
+        });
+
+        editLogTimeInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                window.confirmEditLog();
+            }
+        });
+
+        /* =========================================
+           KEYBOARD SHORTCUTS (SPACE & ESCAPE)
+           ========================================= */
+        document.addEventListener("keydown", function(event) {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
+
+            if (event.key === "Escape") {
+                if (!saveModal.classList.contains('hidden')) {
+                    window.closeModal();
+                    return;
+                }
+                if (!editModal.classList.contains('hidden')) {
+                    window.closeEditModal();
+                    return;
+                }
+                if (!bgModal.classList.contains('hidden')) {
+                    window.closeBgModal();
+                    return;
+                }
+            }
+
+            if (event.code === "Space" && !isTyping) {
+                const anyModalOpen =
+                    !saveModal.classList.contains('hidden') ||
+                    !editModal.classList.contains('hidden') ||
+                    !bgModal.classList.contains('hidden');
+
+                if (!anyModalOpen) {
+                    event.preventDefault();
+                    if (!isRunning && elapsedTime === 0) {
+                        window.startTimer();
+                    } else {
+                        window.pauseTimer();
+                    }
+                }
             }
         });
 
@@ -1165,8 +1499,11 @@
 
         window.cachedLogs = [];
 
+        /* =========================================
+           SAFER DOM RENDERING (CREATEELEMENT + TEXTCONTENT)
+           ========================================= */
         function renderLogs(logs) {
-            historyList.innerHTML = '';
+            historyList.textContent = '';
             const todayTotalSeconds = calculateDailyTotal(logs);
             updateTierProgress(todayTotalSeconds);
 
@@ -1176,23 +1513,64 @@
                 : logs;
 
             if (visibleLogs.length === 0) {
-                const emptyText = currentFilter === 'today' ? 'No logs today yet.' : 'No logs yet.';
-                historyList.innerHTML = `<div style="color: #64748b; text-align: center; margin-top: 2rem;">${emptyText}</div>`;
+                const emptyDiv = document.createElement('div');
+                emptyDiv.style.color = '#64748b';
+                emptyDiv.style.textAlign = 'center';
+                emptyDiv.style.marginTop = '2rem';
+                emptyDiv.textContent = currentFilter === 'today' ? 'No logs today yet.' : 'No logs yet.';
+                historyList.appendChild(emptyDiv);
                 return;
             }
 
             visibleLogs.forEach((log) => {
                 const entry = document.createElement('div');
                 entry.className = 'log-entry';
-                entry.innerHTML = `
-                    <div class="log-content">
-                        <div class="log-name">${escapeHTML(log.name)}</div>
-                        <div class="log-time">${escapeHTML(log.time)} &nbsp;&bull;&nbsp; ${escapeHTML(log.date)}</div>
-                    </div>
-                    <button class="delete-btn" onclick="deleteLog('${escapeHTML(log.id)}')" title="Delete Log">
-                        <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-                    </button>
-                `;
+
+                const content = document.createElement('div');
+                content.className = 'log-content';
+
+                const titleRow = document.createElement('div');
+                titleRow.className = 'log-title-row';
+
+                const nameEl = document.createElement('div');
+                nameEl.className = 'log-name';
+                nameEl.textContent = log.name || 'Untitled';
+                titleRow.appendChild(nameEl);
+
+                if (log.tag) {
+                    const tagEl = document.createElement('span');
+                    tagEl.className = 'log-tag';
+                    tagEl.textContent = log.tag;
+                    titleRow.appendChild(tagEl);
+                }
+
+                const timeEl = document.createElement('div');
+                timeEl.className = 'log-time';
+                timeEl.textContent = `${log.time || '00:00:00'} • ${log.date || ''}`;
+
+                content.appendChild(titleRow);
+                content.appendChild(timeEl);
+
+                const actions = document.createElement('div');
+                actions.className = 'log-actions';
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'edit-btn';
+                editBtn.title = 'Edit Log';
+                editBtn.innerHTML = editIconSVG;
+                editBtn.addEventListener('click', () => window.openEditModal(log.id));
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-btn';
+                delBtn.title = 'Delete Log';
+                delBtn.innerHTML = deleteIconSVG;
+                delBtn.addEventListener('click', () => window.deleteLog(log.id));
+
+                actions.appendChild(editBtn);
+                actions.appendChild(delBtn);
+
+                entry.appendChild(content);
+                entry.appendChild(actions);
                 historyList.appendChild(entry);
             });
         }
@@ -1203,9 +1581,9 @@
 
             logs.forEach(log => {
                 if (log.date === today) {
-                    const parts = log.time.split(':');
-                    if (parts.length === 3) {
-                        totalSeconds += (parseInt(parts[0], 10) * 3600) + (parseInt(parts[1], 10) * 60) + parseInt(parts[2], 10);
+                    const sec = parseHMSToSeconds(log.time);
+                    if (sec !== null) {
+                        totalSeconds += sec;
                     }
                 }
             });
@@ -1219,7 +1597,6 @@
             const threeHours = 3 * 3600;
             const fourHours = 4 * 3600;
 
-            // Fill smoothly from 0% to 100% across 0h -> 4h based on total time spent today
             const fillPercent = Math.min(100, Math.max(0, (totalSeconds / fourHours) * 100));
             tierProgressFill.style.width = `${fillPercent}%`;
 
@@ -1239,6 +1616,9 @@
             }
         }
 
+        /* =========================================
+           CSV & JSON BACKUP / RESTORE
+           ========================================= */
         window.exportCSV = function() {
             window.playSound('save');
             const logs = window.cachedLogs;
@@ -1248,13 +1628,14 @@
             }
 
             let csvContent = "data:text/csv;charset=utf-8,";
-            csvContent += "Task Name,Duration,Date\n";
+            csvContent += "Task Name,Tag,Duration,Date\n";
 
             logs.forEach(log => {
                 const safeName = log.name ? log.name.replace(/"/g, '""') : "Unknown";
+                const safeTag = log.tag ? log.tag.replace(/"/g, '""') : "General";
                 const time = log.time || "00:00:00";
                 const date = log.date || "Unknown Date";
-                csvContent += `"${safeName}","${time}","${date}"\n`;
+                csvContent += `"${safeName}","${safeTag}","${time}","${date}"\n`;
             });
 
             const encodedUri = encodeURI(csvContent);
@@ -1266,8 +1647,104 @@
             document.body.removeChild(link);
         };
 
+        window.exportJSON = function() {
+            window.playSound('save');
+            let customBg = null;
+            try {
+                customBg = localStorage.getItem(BG_STORAGE_KEY) || null;
+            } catch (e) {
+                customBg = null;
+            }
+
+            const payload = {
+                app: "Logwatch",
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                logs: window.cachedLogs,
+                dailyTargetSeconds,
+                overlayAlpha: parseFloat(document.documentElement.style.getPropertyValue('--overlay-alpha') || DEFAULT_OVERLAY),
+                customBackground: customBg
+            };
+
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "Logwatch_Backup.json";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+
+        window.triggerImportJSON = function() {
+            window.playSound('pause');
+            jsonImportInput.value = '';
+            jsonImportInput.click();
+        };
+
+        jsonImportInput.addEventListener("change", function() {
+            const file = jsonImportInput.files && jsonImportInput.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const data = JSON.parse(event.target.result);
+                    if (!data || !Array.isArray(data.logs)) {
+                        alert("Invalid Logwatch JSON backup file.");
+                        return;
+                    }
+
+                    const sanitizedLogs = data.logs
+                        .filter(item => item && typeof item === 'object')
+                        .map((item, idx) => ({
+                            id: typeof item.id === 'string' && item.id ? item.id : `${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+                            name: typeof item.name === 'string' && item.name.trim() ? item.name.trim() : "Untitled",
+                            tag: typeof item.tag === 'string' && item.tag.trim() ? item.tag.trim() : "General",
+                            time: normalizeHMS(item.time) || "00:00:00",
+                            date: typeof item.date === 'string' && item.date ? item.date : getFormattedDate(),
+                            timestamp: typeof item.timestamp === 'number' ? item.timestamp : (Date.now() - idx)
+                        }))
+                        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+                    if (!saveLogsToStorage(sanitizedLogs)) return;
+                    window.cachedLogs = sanitizedLogs;
+
+                    if (typeof data.dailyTargetSeconds === 'number' && data.dailyTargetSeconds > 0) {
+                        dailyTargetSeconds = Math.round(data.dailyTargetSeconds);
+                        saveTargetSeconds(dailyTargetSeconds);
+                        syncTargetInputDisplay();
+                    }
+
+                    if (typeof data.overlayAlpha === 'number') {
+                        const clamped = Math.min(0.85, Math.max(0.4, data.overlayAlpha));
+                        applyOverlayValue(clamped, true);
+                    }
+
+                    if (typeof data.customBackground === 'string' && data.customBackground.trim()) {
+                        try {
+                            localStorage.setItem(BG_STORAGE_KEY, data.customBackground);
+                            setCssBackground(data.customBackground);
+                        } catch (e) {
+                            console.warn("Could not restore large background from JSON:", e);
+                        }
+                    }
+
+                    window.playSound('save');
+                    renderLogs(window.cachedLogs);
+                    alert("Backup restored successfully!");
+                } catch (err) {
+                    console.error("JSON import error:", err);
+                    alert("Could not read JSON backup file.");
+                }
+            };
+            reader.readAsText(file);
+        });
+
         window.cachedLogs = loadLogsFromStorage().sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         renderLogs(window.cachedLogs);
+        restoreTimerSnapshot();
     </script>
 </body>
 </html>
