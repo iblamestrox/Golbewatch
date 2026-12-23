@@ -76,6 +76,40 @@
             color: #ffffff;
         }
 
+        /* Tiny bottom-right keyboard shortcuts icon */
+        .shortcut-trigger-btn {
+            position: fixed;
+            bottom: 0.9rem;
+            right: 0.9rem;
+            z-index: 6;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border-radius: 6px;
+            background-color: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #93c5fd;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .shortcut-trigger-btn:hover {
+            opacity: 1;
+            border-color: #60a5fa;
+            background-color: rgba(30, 58, 138, 0.75);
+        }
+
+        .shortcut-trigger-btn svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+        }
+
         /* Center Display */
         .main-container {
             z-index: 1;
@@ -147,8 +181,8 @@
             padding: 2rem;
             border-radius: 12px;
             border: 1px solid rgba(59, 130, 246, 0.3);
-            width: 360px;
-            max-width: 90%;
+            width: 380px;
+            max-width: 92%;
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             text-align: left;
         }
@@ -158,6 +192,13 @@
             font-size: 1.2rem;
             font-weight: 500;
             color: #e2e8f0;
+        }
+
+        .modal-box p {
+            margin: 0 0 1.25rem 0;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            line-height: 1.45;
         }
 
         .modal-box label {
@@ -231,6 +272,12 @@
             color: white;
         }
 
+        .modal-buttons button.danger-btn {
+            background-color: #dc2626;
+            border: 1px solid #ef4444;
+            color: white;
+        }
+
         .modal-buttons button.reset-btn {
             background-color: rgba(30, 58, 138, 0.5);
             border: 1px solid rgba(59, 130, 246, 0.4);
@@ -242,6 +289,45 @@
             background-color: transparent;
             border: 1px solid #475569;
             color: #cbd5e1;
+        }
+
+        /* Shortcuts List inside Modal */
+        .shortcut-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .shortcut-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            background-color: rgba(11, 17, 32, 0.75);
+            border: 1px solid rgba(59, 130, 246, 0.22);
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.86rem;
+        }
+
+        .shortcut-key-btn {
+            background-color: rgba(30, 58, 138, 0.55);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 0.3rem 0.65rem;
+            font-size: 0.78rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            cursor: pointer;
+            min-width: 78px;
+            text-align: center;
+        }
+
+        .shortcut-key-btn.listening {
+            background-color: #059669;
+            border-color: #34d399;
+            color: #ffffff;
         }
 
         /* History Panel */
@@ -314,7 +400,7 @@
             fill: #93c5fd;
         }
 
-        /* Filter & Optional Target Bar inside History Panel */
+        /* Filter Bar inside History Panel */
         .panel-controls {
             display: flex;
             flex-direction: column;
@@ -347,31 +433,6 @@
             background-color: rgba(37, 99, 235, 0.6);
             color: #ffffff;
             font-weight: 500;
-        }
-
-        .target-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            font-size: 0.78rem;
-            color: #94a3b8;
-        }
-
-        .target-input {
-            width: 86px;
-            background-color: rgba(11, 17, 32, 0.85);
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            color: #e2e8f0;
-            border-radius: 5px;
-            padding: 0.25rem 0.45rem;
-            font-size: 0.78rem;
-            text-align: center;
-            outline: none;
-        }
-
-        .target-input:focus {
-            border-color: #60a5fa;
         }
 
         /* Toggle History Button */
@@ -547,12 +608,6 @@
             font-weight: 600;
         }
 
-        .target-status {
-            margin-top: 0.3rem;
-            font-size: 0.7rem;
-            color: #94a3b8;
-        }
-
         /* =========================================
            MOBILE RESPONSIVENESS (PHONES)
            ========================================= */
@@ -613,7 +668,6 @@
                 padding: 1.5rem;
             }
 
-            /* Permanently visible bottom log section */
             .history-panel {
                 position: relative;
                 width: 100%;
@@ -640,7 +694,6 @@
                 color: #e2e8f0;
             }
 
-            /* Hide export/close actions to match the clean wireframe */
             .header-actions {
                 display: none;
             }
@@ -692,13 +745,13 @@
         <div class="stopwatch-display" id="display">00:00:00</div>
 
         <div class="btn-group" id="initial-controls">
-            <button class="control-btn" onclick="startTimer()" title="Play (Space)">
+            <button class="control-btn" onclick="startTimer()" title="Play">
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
         </div>
 
         <div class="btn-group hidden" id="active-controls">
-            <button class="control-btn" onclick="pauseTimer()" id="pause-btn" title="Pause/Resume (Space)">
+            <button class="control-btn" onclick="pauseTimer()" id="pause-btn" title="Pause/Resume">
                 <svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
             <button class="control-btn" onclick="stopTimer()" title="Stop">
@@ -753,6 +806,18 @@
         </div>
     </div>
 
+    <!-- Confirm Delete Modal -->
+    <div class="modal-overlay hidden" id="delete-modal">
+        <div class="modal-box">
+            <h3>Delete log?</h3>
+            <p id="delete-confirm-text">Are you sure you want to delete this log?</p>
+            <div class="modal-buttons">
+                <button class="cancel-btn" onclick="closeDeleteModal()">Cancel</button>
+                <button class="danger-btn" onclick="confirmDeleteLog()">Delete</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Custom Background Modal -->
     <div class="modal-overlay hidden" id="bg-modal">
         <div class="modal-box">
@@ -771,6 +836,26 @@
             </div>
         </div>
     </div>
+
+    <!-- Shortcuts Modal -->
+    <div class="modal-overlay hidden" id="shortcuts-modal">
+        <div class="modal-box">
+            <h3>Keyboard Shortcuts</h3>
+            <p>Click any key button and press a new key to rebind it. `Escape` always closes open modals.</p>
+            <div class="shortcut-list" id="shortcut-list"></div>
+            <div class="modal-buttons">
+                <button class="reset-btn" onclick="resetShortcuts()">Reset Defaults</button>
+                <button class="save-btn" onclick="closeShortcutsModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tiny bottom-right keyboard icon -->
+    <button class="shortcut-trigger-btn" onclick="openShortcutsModal()" title="Keyboard Shortcuts">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 5H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
+        </svg>
+    </button>
 
     <!-- Hidden JSON Import Input -->
     <input type="file" id="json-import-input" accept="application/json,.json" class="hidden">
@@ -795,10 +880,6 @@
                 <button class="filter-btn active" id="filter-today-btn" onclick="setLogFilter('today')">Today</button>
                 <button class="filter-btn" id="filter-all-btn" onclick="setLogFilter('all')">All Logs</button>
             </div>
-            <div class="target-row">
-                <label for="daily-target-input">Daily Target (optional):</label>
-                <input type="text" id="daily-target-input" class="target-input" placeholder="e.g. 2h 00m" autocomplete="off">
-            </div>
         </div>
 
         <div class="history-list" id="history-list">
@@ -816,7 +897,6 @@
                     <span id="tier-best">Best (3h)</span>
                     <span id="tier-excellent">Excellent (4h)</span>
                 </div>
-                <div class="target-status" id="target-status"></div>
             </div>
         </div>
     </div>
@@ -825,10 +905,26 @@
         const STORAGE_KEY = "logwatch_study_logs_v1";
         const BG_STORAGE_KEY = "logwatch_custom_bg_v1";
         const OVERLAY_STORAGE_KEY = "logwatch_overlay_alpha_v1";
-        const TARGET_STORAGE_KEY = "logwatch_daily_target_sec_v1";
         const TIMER_STATE_KEY = "logwatch_active_timer_v1";
+        const SHORTCUTS_STORAGE_KEY = "logwatch_shortcuts_v1";
         const DEFAULT_BG = "bg.jpg";
         const DEFAULT_OVERLAY = 0.7;
+
+        const DEFAULT_SHORTCUTS = {
+            togglePlayPause: "Space",
+            stopTimer: "KeyS",
+            saveLog: "KeyL",
+            togglePanel: "KeyH",
+            openWallpaper: "KeyB"
+        };
+
+        const SHORTCUT_LABELS = {
+            togglePlayPause: "Play / Pause",
+            stopTimer: "Stop Timer",
+            saveLog: "Save Log Modal",
+            togglePanel: "Toggle Logs Panel",
+            openWallpaper: "Wallpaper Modal"
+        };
 
         const liveClockDisplay = document.getElementById('live-clock');
 
@@ -838,6 +934,84 @@
         }
         setInterval(updateLiveClock, 1000);
         updateLiveClock();
+
+        /* =========================================
+           SHORTCUTS (ADJUSTABLE & PERSISTED)
+           ========================================= */
+        const shortcutsModal = document.getElementById('shortcuts-modal');
+        const shortcutListEl = document.getElementById('shortcut-list');
+        let shortcuts = loadShortcuts();
+        let listeningAction = null;
+
+        function loadShortcuts() {
+            try {
+                const raw = localStorage.getItem(SHORTCUTS_STORAGE_KEY);
+                if (!raw) return { ...DEFAULT_SHORTCUTS };
+                const parsed = JSON.parse(raw);
+                return { ...DEFAULT_SHORTCUTS, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
+            } catch (e) {
+                return { ...DEFAULT_SHORTCUTS };
+            }
+        }
+
+        function saveShortcuts() {
+            try {
+                localStorage.setItem(SHORTCUTS_STORAGE_KEY, JSON.stringify(shortcuts));
+            } catch (e) {
+                console.error("Failed to save shortcuts:", e);
+            }
+        }
+
+        function formatKeyCode(code) {
+            if (code === "Space") return "Space";
+            if (code.startsWith("Key")) return code.slice(3);
+            if (code.startsWith("Digit")) return code.slice(5);
+            return code;
+        }
+
+        function renderShortcutsList() {
+            shortcutListEl.textContent = '';
+            Object.keys(DEFAULT_SHORTCUTS).forEach((action) => {
+                const row = document.createElement('div');
+                row.className = 'shortcut-row';
+
+                const label = document.createElement('span');
+                label.textContent = SHORTCUT_LABELS[action];
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'shortcut-key-btn' + (listeningAction === action ? ' listening' : '');
+                btn.textContent = listeningAction === action ? 'Press key...' : formatKeyCode(shortcuts[action]);
+                btn.addEventListener('click', () => {
+                    listeningAction = action;
+                    renderShortcutsList();
+                });
+
+                row.appendChild(label);
+                row.appendChild(btn);
+                shortcutListEl.appendChild(row);
+            });
+        }
+
+        window.openShortcutsModal = function() {
+            window.playSound('pause');
+            listeningAction = null;
+            renderShortcutsList();
+            shortcutsModal.classList.remove('hidden');
+        };
+
+        window.closeShortcutsModal = function() {
+            listeningAction = null;
+            shortcutsModal.classList.add('hidden');
+        };
+
+        window.resetShortcuts = function() {
+            shortcuts = { ...DEFAULT_SHORTCUTS };
+            listeningAction = null;
+            saveShortcuts();
+            window.playSound('save');
+            renderShortcutsList();
+        };
 
         /* =========================================
            BACKGROUND CUSTOMIZATION & DIMMING
@@ -981,8 +1155,8 @@
         let isRunning = false;
         let wasRunningBeforeModal = false;
         let editingLogId = null;
+        let pendingDeleteLogId = null;
         let currentFilter = 'today'; // 'today' | 'all'
-        let dailyTargetSeconds = loadSavedTargetSeconds();
 
         const display = document.getElementById('display');
         const initialControls = document.getElementById('initial-controls');
@@ -997,15 +1171,15 @@
         const editLogNameInput = document.getElementById('edit-log-name');
         const editLogTimeInput = document.getElementById('edit-log-time');
         const editLogTagSelect = document.getElementById('edit-log-tag');
+        const deleteModal = document.getElementById('delete-modal');
+        const deleteConfirmText = document.getElementById('delete-confirm-text');
         const dailyTotalDisplay = document.getElementById('daily-total-time');
         const filterTodayBtn = document.getElementById('filter-today-btn');
         const filterAllBtn = document.getElementById('filter-all-btn');
-        const dailyTargetInput = document.getElementById('daily-target-input');
         const tierProgressFill = document.getElementById('tier-progress-fill');
         const tierGoodEl = document.getElementById('tier-good');
         const tierBestEl = document.getElementById('tier-best');
         const tierExcellentEl = document.getElementById('tier-excellent');
-        const targetStatusEl = document.getElementById('target-status');
         const jsonImportInput = document.getElementById('json-import-input');
 
         const playIconSVG = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
@@ -1094,80 +1268,6 @@
             return `${h}:${match[2]}:${match[3]}`;
         }
 
-        function parseTargetInputToSeconds(rawText) {
-            const cleaned = String(rawText || '').trim().toLowerCase();
-            if (!cleaned) return 0;
-
-            const hmMatch = cleaned.match(/^(?:(\d+(?:\.\d+)?)\s*h)?\s*(?:(\d+)\s*m)?$/);
-            if (hmMatch && (hmMatch[1] || hmMatch[2])) {
-                const hours = hmMatch[1] ? parseFloat(hmMatch[1]) : 0;
-                const mins = hmMatch[2] ? parseInt(hmMatch[2], 10) : 0;
-                return Math.round(hours * 3600 + mins * 60);
-            }
-
-            const colonMatch = cleaned.match(/^(\d+):(\d{1,2})$/);
-            if (colonMatch) {
-                const hours = parseInt(colonMatch[1], 10);
-                const mins = parseInt(colonMatch[2], 10);
-                return hours * 3600 + mins * 60;
-            }
-
-            const numMatch = cleaned.match(/^(\d+(?:\.\d+)?)$/);
-            if (numMatch) {
-                return Math.round(parseFloat(numMatch[1]) * 3600);
-            }
-
-            return null;
-        }
-
-        function loadSavedTargetSeconds() {
-            try {
-                const raw = localStorage.getItem(TARGET_STORAGE_KEY);
-                const val = raw ? parseInt(raw, 10) : 0;
-                return Number.isFinite(val) && val > 0 ? val : 0;
-            } catch (e) {
-                return 0;
-            }
-        }
-
-        function saveTargetSeconds(sec) {
-            try {
-                if (sec && sec > 0) {
-                    localStorage.setItem(TARGET_STORAGE_KEY, String(sec));
-                } else {
-                    localStorage.removeItem(TARGET_STORAGE_KEY);
-                }
-            } catch (e) {
-                console.error("Failed to save daily target:", e);
-            }
-        }
-
-        function syncTargetInputDisplay() {
-            if (dailyTargetSeconds > 0) {
-                const h = Math.floor(dailyTargetSeconds / 3600);
-                const m = Math.floor((dailyTargetSeconds % 3600) / 60);
-                dailyTargetInput.value = m > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${h}h 00m`;
-            } else {
-                dailyTargetInput.value = '';
-            }
-        }
-
-        syncTargetInputDisplay();
-
-        dailyTargetInput.addEventListener('change', function() {
-            const parsed = parseTargetInputToSeconds(dailyTargetInput.value);
-            if (parsed === null) {
-                dailyTargetSeconds = 0;
-                dailyTargetInput.value = '';
-                saveTargetSeconds(0);
-            } else {
-                dailyTargetSeconds = parsed;
-                syncTargetInputDisplay();
-                saveTargetSeconds(dailyTargetSeconds);
-            }
-            renderLogs(window.cachedLogs);
-        });
-
         window.setLogFilter = function(mode) {
             currentFilter = mode === 'all' ? 'all' : 'today';
             filterTodayBtn.classList.toggle('active', currentFilter === 'today');
@@ -1175,9 +1275,6 @@
             renderLogs(window.cachedLogs);
         };
 
-        /* =========================================
-           ACTIVE TIMER PERSISTENCE ACROSS RELOADS
-           ========================================= */
         function persistTimerSnapshot() {
             try {
                 if (!isRunning && elapsedTime === 0) {
@@ -1278,9 +1375,6 @@
             }
         }
 
-        /* =========================================
-           SAVE, EDIT & DELETE LOGS
-           ========================================= */
         function loadLogsFromStorage() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -1345,7 +1439,6 @@
                     window.cachedLogs = updatedLogs;
                     renderLogs(window.cachedLogs);
 
-                    // Reset active timer after saving
                     clearInterval(timerInterval);
                     isRunning = false;
                     elapsedTime = 0;
@@ -1423,6 +1516,35 @@
             }
         };
 
+        /* =========================================
+           CONFIRM BEFORE DELETE
+           ========================================= */
+        window.requestDeleteLog = function(id) {
+            const target = window.cachedLogs.find(item => item.id === id);
+            if (!target) return;
+            window.playSound('pause');
+            pendingDeleteLogId = id;
+            deleteConfirmText.textContent = `Delete "${target.name || 'Untitled'}" (${target.time || '00:00:00'})? This cannot be undone.`;
+            deleteModal.classList.remove('hidden');
+        };
+
+        window.closeDeleteModal = function() {
+            pendingDeleteLogId = null;
+            deleteModal.classList.add('hidden');
+        };
+
+        window.confirmDeleteLog = function() {
+            if (!pendingDeleteLogId) return;
+            const id = pendingDeleteLogId;
+            window.playSound('pause');
+            const updatedLogs = window.cachedLogs.filter(log => log.id !== id);
+            if (saveLogsToStorage(updatedLogs)) {
+                window.cachedLogs = updatedLogs;
+                renderLogs(window.cachedLogs);
+            }
+            window.closeDeleteModal();
+        };
+
         logInput.addEventListener("keypress", function(event) {
             if (event.key === "Enter") {
                 event.preventDefault();
@@ -1445,13 +1567,36 @@
         });
 
         /* =========================================
-           KEYBOARD SHORTCUTS (SPACE & ESCAPE)
+           KEYBOARD SHORTCUTS HANDLER
            ========================================= */
         document.addEventListener("keydown", function(event) {
+            if (listeningAction) {
+                event.preventDefault();
+                if (event.code === "Escape") {
+                    listeningAction = null;
+                    renderShortcutsList();
+                    return;
+                }
+                shortcuts[listeningAction] = event.code;
+                listeningAction = null;
+                saveShortcuts();
+                window.playSound('save');
+                renderShortcutsList();
+                return;
+            }
+
             const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
             const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
 
             if (event.key === "Escape") {
+                if (!shortcutsModal.classList.contains('hidden')) {
+                    window.closeShortcutsModal();
+                    return;
+                }
+                if (!deleteModal.classList.contains('hidden')) {
+                    window.closeDeleteModal();
+                    return;
+                }
                 if (!saveModal.classList.contains('hidden')) {
                     window.closeModal();
                     return;
@@ -1466,20 +1611,34 @@
                 }
             }
 
-            if (event.code === "Space" && !isTyping) {
-                const anyModalOpen =
-                    !saveModal.classList.contains('hidden') ||
-                    !editModal.classList.contains('hidden') ||
-                    !bgModal.classList.contains('hidden');
+            const anyModalOpen =
+                !saveModal.classList.contains('hidden') ||
+                !editModal.classList.contains('hidden') ||
+                !deleteModal.classList.contains('hidden') ||
+                !bgModal.classList.contains('hidden') ||
+                !shortcutsModal.classList.contains('hidden');
 
-                if (!anyModalOpen) {
-                    event.preventDefault();
-                    if (!isRunning && elapsedTime === 0) {
-                        window.startTimer();
-                    } else {
-                        window.pauseTimer();
-                    }
+            if (isTyping || anyModalOpen) return;
+
+            if (event.code === shortcuts.togglePlayPause) {
+                event.preventDefault();
+                if (!isRunning && elapsedTime === 0) {
+                    window.startTimer();
+                } else {
+                    window.pauseTimer();
                 }
+            } else if (event.code === shortcuts.stopTimer) {
+                event.preventDefault();
+                window.stopTimer();
+            } else if (event.code === shortcuts.saveLog) {
+                event.preventDefault();
+                window.openModal();
+            } else if (event.code === shortcuts.togglePanel) {
+                event.preventDefault();
+                window.togglePanel();
+            } else if (event.code === shortcuts.openWallpaper) {
+                event.preventDefault();
+                window.openBgModal();
             }
         });
 
@@ -1488,20 +1647,8 @@
             historyPanel.classList.toggle('open');
         };
 
-        window.deleteLog = function(id) {
-            window.playSound('pause');
-            const updatedLogs = window.cachedLogs.filter(log => log.id !== id);
-            if (saveLogsToStorage(updatedLogs)) {
-                window.cachedLogs = updatedLogs;
-                renderLogs(window.cachedLogs);
-            }
-        };
-
         window.cachedLogs = [];
 
-        /* =========================================
-           SAFER DOM RENDERING (CREATEELEMENT + TEXTCONTENT)
-           ========================================= */
         function renderLogs(logs) {
             historyList.textContent = '';
             const todayTotalSeconds = calculateDailyTotal(logs);
@@ -1564,7 +1711,7 @@
                 delBtn.className = 'delete-btn';
                 delBtn.title = 'Delete Log';
                 delBtn.innerHTML = deleteIconSVG;
-                delBtn.addEventListener('click', () => window.deleteLog(log.id));
+                delBtn.addEventListener('click', () => window.requestDeleteLog(log.id));
 
                 actions.appendChild(editBtn);
                 actions.appendChild(delBtn);
@@ -1603,22 +1750,8 @@
             tierGoodEl.classList.toggle('reached', totalSeconds >= twoHours);
             tierBestEl.classList.toggle('reached', totalSeconds >= threeHours);
             tierExcellentEl.classList.toggle('reached', totalSeconds >= fourHours);
-
-            if (dailyTargetSeconds > 0) {
-                const remaining = dailyTargetSeconds - totalSeconds;
-                if (remaining <= 0) {
-                    targetStatusEl.textContent = `Target reached (${formatDurationCompact(dailyTargetSeconds)})`;
-                } else {
-                    targetStatusEl.textContent = `${formatDurationCompact(remaining)} left to target (${formatDurationCompact(dailyTargetSeconds)})`;
-                }
-            } else {
-                targetStatusEl.textContent = '';
-            }
         }
 
-        /* =========================================
-           CSV & JSON BACKUP / RESTORE
-           ========================================= */
         window.exportCSV = function() {
             window.playSound('save');
             const logs = window.cachedLogs;
@@ -1661,7 +1794,7 @@
                 version: 1,
                 exportedAt: new Date().toISOString(),
                 logs: window.cachedLogs,
-                dailyTargetSeconds,
+                shortcuts,
                 overlayAlpha: parseFloat(document.documentElement.style.getPropertyValue('--overlay-alpha') || DEFAULT_OVERLAY),
                 customBackground: customBg
             };
@@ -1711,10 +1844,9 @@
                     if (!saveLogsToStorage(sanitizedLogs)) return;
                     window.cachedLogs = sanitizedLogs;
 
-                    if (typeof data.dailyTargetSeconds === 'number' && data.dailyTargetSeconds > 0) {
-                        dailyTargetSeconds = Math.round(data.dailyTargetSeconds);
-                        saveTargetSeconds(dailyTargetSeconds);
-                        syncTargetInputDisplay();
+                    if (data.shortcuts && typeof data.shortcuts === 'object') {
+                        shortcuts = { ...DEFAULT_SHORTCUTS, ...data.shortcuts };
+                        saveShortcuts();
                     }
 
                     if (typeof data.overlayAlpha === 'number') {
